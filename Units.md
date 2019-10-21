@@ -8,9 +8,13 @@ lots of possible implementations for units - should focus on one that reduces po
 - we then use these both in the GUI and in the SBML document
 
 ### units user sees / interacts with
-- user will have models using range of units
-- also reaction rates, etc. typically come with units
-- diffusion constants need to have units
+- user will have models using range of units for species amounts, concentrations, reaction rates, volume, etc.
+- diffusion constants will also need to have units
+- what to do with numbers with units that are not the model units set above?
+  - rescale number to have the right units (but then user loses original value - not very user friendly)
+  - maintain original number and unit in GUI (and store this info as an annotation in SBML), use rescaled value with model units internally and in SBML (more user friendly, but less robust, have to ensure annotations remain consistent etc)
+- what to do when model units are changed?
+  - offer to either rescale all numbers appropriately, or do nothing?
 
 ### SBML units
 
@@ -19,6 +23,7 @@ lots of possible implementations for units - should focus on one that reduces po
 - this means all units must be consistent (i.e. cancel out) in the SBML model
 - todo: investigate the units checking functions in libSBML
 - ideally we want the numbers in SBML to be the same as those we display in the GUI
+- one solution is to add a number with non-consistent units as an annotation, and store a rescaled number with the correct model units as the actual value, as mentioned above.
 
 ### DUNE units
 
