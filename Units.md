@@ -30,6 +30,7 @@ lots of possible implementations for units - should focus on one that reduces po
 - ideally we want the numbers in SBML to be the same as those we display in the GUI
 - one solution is to add a number with non-consistent units as an annotation, and store a rescaled number with the correct model units as the actual value, as mentioned above.
 - when importing an existing model with various defined units, have to avoid making a big mess
+- NOTE: in sbml `avogadro` defined as 6.02214179e23 - slightly different to current definition used above
 
 ### DUNE units
 
