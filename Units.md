@@ -2,22 +2,22 @@ lots of possible implementations for units - should focus on one that reduces po
 
 ### internal units
 - for each model, the user should set units of
-  - time
-  - length
-  - amount
+  - time [copasi default: second]
+  - length [copasi default: volume = millilitre, i.e. length = 1e-2 metre]
+  - amount [copasi default: millimole = 1e-3 * 6.02214076e23 = 6.02214076e20]
 - we then use these both in the GUI and in the SBML document
 
 ### units user sees / interacts with
 - user will have models using range of units for species amounts, concentrations, reaction rates, volume, etc.
-- diffusion constants will also need to have units
+- diffusion constants may also need converting
 - what to do with numbers with units that are not the model units set above?
-  - rescale number to have the right units (but then user loses original value - not very user friendly)
-  - maintain original number and unit in GUI (and store this info as an annotation in SBML), use rescaled value with model units internally and in SBML (more user friendly, but less robust, have to ensure annotations remain consistent etc)
+  1. rescale number to have the right units (but then user loses original value - not very user friendly)
+  2. maintain original number and unit in GUI (and store this info as an annotation in SBML), use rescaled value with model units internally and in SBML (more user friendly, but less robust, have to ensure annotations remain consistent etc)
 - what to do when model units are changed?
   - offer to either rescale all numbers appropriately, or do nothing?
 - 2d or 3d?
   - typically reaction rates, diffusion constants etc. will have 3d units
-  - need to work out how this relates to our 2d simulation (e.g. consider it a 2d slice with implied thickness)
+  - need to work out how to sensibly relate these to our 2d simulation (e.g. consider it a 2d slice with an implied thickness? but what about diffusion in third dimension?)
   - todo: look up 2d vs 3d diffusion: is there a trivial rescaling between the two?
 
 ### SBML units
