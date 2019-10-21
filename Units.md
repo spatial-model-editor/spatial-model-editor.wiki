@@ -25,4 +25,4 @@ lots of possible implementations for units - should focus on one that reduces po
 - DUNE takes a set of dimensionless PDEs to solve
 
 related issues:
-- [#61](/user/project/issues/61)
+- [#61](/lkeegan/spatial-model-editor/issues/61)
