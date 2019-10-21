@@ -26,8 +26,10 @@ lots of possible implementations for units - should focus on one that reduces po
 - but they are purely cosmetic: for simulations the dimensionless numbers are used, ignoring all units
 - this means all units must be consistent (i.e. cancel out) in the SBML model
 - todo: investigate the units checking functions in libSBML
+- todo: there are also model-wide SBML units: `substanceUnits`, `timeUnits`, `lengthUnits`, etc
 - ideally we want the numbers in SBML to be the same as those we display in the GUI
 - one solution is to add a number with non-consistent units as an annotation, and store a rescaled number with the correct model units as the actual value, as mentioned above.
+- when importing an existing model with various defined units, have to avoid making a big mess
 
 ### DUNE units
 
