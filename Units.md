@@ -3,7 +3,7 @@ lots of possible implementations for units - should focus on one that reduces po
 ### internal units
 - for each model, the user should set units of
   - time [copasi default: second]
-  - length [copasi default: volume = millilitre, i.e. length = 1e-2 metre]
+  - length or volume [copasi default: volume = millilitre, i.e. length = 1e-2 metre]
   - amount [copasi default: millimole = 1e-3 * 6.02214076e23 = 6.02214076e20]
 - we then use these both in the GUI and in the SBML document
 
@@ -31,7 +31,8 @@ lots of possible implementations for units - should focus on one that reduces po
 
 ### DUNE units
 
-- DUNE takes a set of dimensionless PDEs to solve
+- no issues here: DUNE takes a set of PDEs to solve, all numbers assumed to have correct and consistent units
+- just need to ensure all our units are consistent before we construct the PDE
 
 related issues:
 - [#61](/lkeegan/spatial-model-editor/issues/61)
