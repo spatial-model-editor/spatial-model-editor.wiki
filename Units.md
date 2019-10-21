@@ -8,6 +8,8 @@ lots of possible implementations for units - should focus on one that reduces po
 | SI | s (second) | m (metre) | mol (Avodagro's number 6.02214076e23) |
 | COPASI defaults | s (second) | cm (10^-2 m) | mmol (10^-3 mol) |
 
+both SBML and COPASI seem to treat Area and Volume as independent units, rather than being derived from Length, in particular `Litre` for volume but `Metre` for length seems common.
+
 - we then use these both in the GUI and in the SBML document
 
 ### units user sees / interacts with
