@@ -9,10 +9,7 @@
 #### within a compartment
 - we choose to divide the reaction term output by the compartment volume to get a value in terms of concentration, with which we can write down a local term for the PDE
 - for the spatially invariant case, the resulting PDE will produce the same results as the original ODE
-- note we have an implicit dependence of the reaction rate on the compartment volume:
-  - if we change the compartment volume, we change the *local* reaction term
-  - this doesn't make sense physically: the latter is an intensive quantity
-  - maybe we should also rescale the reaction rate by the ratio of old to new volumes, such that the local term is not affected by a change in the compartment volume?
+- note: we should do this division for the actual rate equation in the SBML document, and then set the Spatial extension reaction parameter `isLocal=true`: this means that the output of the reaction is a local concentration rather than an amount.
 
 #### between two compartments
 - reactions involving species in two compartments are assumed to take place on the membrane separating them
