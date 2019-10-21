@@ -4,13 +4,10 @@ lots of possible implementations for units - should focus on one that reduces po
 - for each model, the user should set units of time, length and amount
 
 | unit | Time | Length | Amount |
-|---|------|--------|--------|
-| SI | s (second) | m (metre) | mol (Avodagro's number) |
-| COPASI | s (second) | cm (10^-2 m) | mmol (10^-3 mol) |
+|------|------|--------|--------|
+| SI | s (second) | m (metre) | mol (Avodagro's number 6.02214076e23) |
+| COPASI defaults | s (second) | cm (10^-2 m) | mmol (10^-3 mol) |
 
-  - time [copasi default: second]
-  - length or volume [copasi default: volume = millilitre, i.e. length = 1e-2 metre]
-  - amount [copasi default: millimole = 1e-3 * 6.02214076e23 = 6.02214076e20]
 - we then use these both in the GUI and in the SBML document
 
 ### units user sees / interacts with
