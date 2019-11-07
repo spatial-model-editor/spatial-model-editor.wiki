@@ -1,6 +1,6 @@
 Welcome to the spatial-model-editor wiki!
 
-This contains a list of feature requirements along with their current implementation status:
+This contains a list of in-progress features along with their current implementation status:
 
 - [[units]]
 
