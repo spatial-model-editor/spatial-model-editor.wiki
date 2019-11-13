@@ -44,6 +44,7 @@
      - todo: compartment volumes?
   - when time unit changes
      - todo: diffusion constants?
+     - todo: reaction rates?
   - when amount unit changes
      - todo: concentrations?
 
