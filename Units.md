@@ -1,6 +1,6 @@
 ### model units
 - for each model, the user should set units of time, length, volume and amount
-- we import these model units from the SBML model
+- we import/export SBML model units: `substanceUnits`, `timeUnits`, `lengthUnits`, `areaUnits`, `volumeUnits`, and ignore any other units present in the SBML file
    - if not present, we use the COPASI defaults:
 
 | unit | Time | Length | Volume | Amount |
@@ -13,7 +13,7 @@
 - but we set the area units to length units squared to try to ensure consistency with diffusion constant units
 
 ### units user sees / interacts with
-- everything must be in model units
+- everything is in model units
 - the GUI sometimes allows user to input numbers in different units than the model units
    - e.g. image size they can choose the length unit
    - but it is then converted to model units
@@ -32,12 +32,12 @@
 
 ### SBML units
 
-- in SBML we can specify the units of all quantities
-- but they are purely cosmetic: for simulations the dimensionless numbers are used, ignoring all units
-- todo: investigate the units checking functions in libSBML
-- currently we import/export model-wide SBML units: `substanceUnits`, `timeUnits`, `lengthUnits`, etc - and ignore any other units
-- supporting models with inconsistent / different units for different variables in the model will be complicated and prone to errors, both on our side and the user side
-- one solution may be to add a number with non-consistent units as an annotation, and store a rescaled number with the correct model units as the actual value
+- variables in SBML can have units that differ from the model units
+  - but these are purely cosmetic: for simulations the dimensionless numbers are used, ignoring all units
+  - supporting models with inconsistent / different units for different variables in the model will be complicated and prone to errors, both on our side and the user side
+  - for now we just ignore these units and use the model units everywhere
+  - one option would be to offer to convert the values to model units on import, then remove the units of the variable in the SBML
+
 - NOTE: in sbml `avogadro` defined as 6.02214179e23 - slightly different to current definition used above, but the numerical value is probably not actually used anywhere so shouldn't matter
 
 ### DUNE units
