@@ -40,14 +40,17 @@
      - mesh points
      - compartment interior points
      - todo: diffusion constants?
+     - todo: flux for membrane reactions (has units `amount`/`length`^2/`time`)
   - when volume unit changes
      - todo: compartment volumes?
+     - todo: concentrations?
   - when time unit changes
      - todo: diffusion constants?
      - todo: reaction rates?
+        - ideally by constants involved having units & being approriately rescaled...
   - when amount unit changes
      - todo: concentrations?
-
+     - todo: membrane reactions?
 
 - 2d or 3d?
   - typically reaction rates, diffusion constants etc. will have 3d units
