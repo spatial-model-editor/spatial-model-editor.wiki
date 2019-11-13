@@ -27,13 +27,35 @@
 
 ### open issues
 
+- what to do with custom unit in SBML doc
+  - currently we ignore it and use the COPASI default instead
+  - instead we should import it and add it to the list of units in the GUI
+  - see [#103](/lkeegan/spatial-model-editor/issues/103)
+
 - what to do when model units are changed?
-  - currently we treat units properly: rescale all numbers appropriately
+  - goal is to treat units properly, i.e. update numerical values to reflect the change in units
+  - when length unit changes, we update values of
+     - pixel width
+     - x,y min/max values
+     - mesh points
+     - compartment interior points
+     - todo: diffusion constants?
+  - when volume unit changes
+     - todo: compartment volumes?
+  - when time unit changes
+     - todo: diffusion constants?
+  - when amount unit changes
+     - todo: concentrations?
+
+
 - 2d or 3d?
   - typically reaction rates, diffusion constants etc. will have 3d units
   - need to work out how to sensibly relate these to our 2d simulation (e.g. consider it a 2d slice with an implied thickness? but what about diffusion in third dimension?)
   - todo: look up 2d vs 3d diffusion: is there a trivial rescaling between the two?
-  - also if we have unit length in 3rd dimension, changing units changes the compartment volumes (maybe not an issue, since the volume should not play a direct role in the PDEs)
+  - also if we have unit length in 3rd dimension, changing units changes the compartment volumes
+     - this might not be an issue, since the volume should not play a direct role in the PDEs
+     - but maybe good to give user option to set 3rd dimension size
+     - see [#105](/lkeegan/spatial-model-editor/issues/105)
 
 - variables in SBML can have units that differ from the model units
   - but these are purely cosmetic: for simulations the dimensionless numbers are used, ignoring all units
@@ -41,7 +63,7 @@
   - for now we just ignore these units and use the model units everywhere
   - one option would be to offer to convert the values to model units on import, then remove the units of the variable in the SBML
 
-- NOTE: in sbml `avogadro` defined as 6.02214179e23 - slightly different to current definition used above, but the numerical value is probably not actually used anywhere so shouldn't matter
+- in SBML `avogadro` defined as 6.02214179e23 - slightly different to current definition above, but the numerical value is probably not actually used anywhere so it shouldn't matter
 
 related issues:
 - [#61](/lkeegan/spatial-model-editor/issues/61)
