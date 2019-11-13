@@ -12,28 +12,28 @@
 - we also treat Volume as an independent unit from Length to maintain compatibility with existing models / common practice
 - but we set the area units to length units squared to try to ensure consistency with diffusion constant units
 
+### DUNE units
+
+- DUNE takes a set of PDEs to solve, where all numbers assumed to have correct and consistent units
+- just need to ensure all our units are consistent before we construct the PDEs
+
 ### units user sees / interacts with
+
 - everything is in model units
 - the GUI sometimes allows user to input numbers in different units than the model units
-
    - e.g. image size they can choose the length unit
    - but it is then converted to model units
+- diffusion constants are in units of length^2/time
 
-- diffusion constants may also need converting
-- what to do with numbers with units that are not the model units set above?
-
-  1. rescale number to have the right units (but then user loses original value - not very user friendly)
-  2. maintain original number and unit in GUI (and store this info as an annotation in SBML), use rescaled value with model units internally and in SBML (more user friendly, but less robust, have to ensure annotations remain consistent etc)
+### open issues
 
 - what to do when model units are changed?
-  - treat units properly: rescale all numbers appropriately
+  - currently we treat units properly: rescale all numbers appropriately
 - 2d or 3d?
   - typically reaction rates, diffusion constants etc. will have 3d units
   - need to work out how to sensibly relate these to our 2d simulation (e.g. consider it a 2d slice with an implied thickness? but what about diffusion in third dimension?)
   - todo: look up 2d vs 3d diffusion: is there a trivial rescaling between the two?
   - also if we have unit length in 3rd dimension, changing units changes the compartment volumes (maybe not an issue, since the volume should not play a direct role in the PDEs)
-
-### SBML units
 
 - variables in SBML can have units that differ from the model units
   - but these are purely cosmetic: for simulations the dimensionless numbers are used, ignoring all units
@@ -42,11 +42,6 @@
   - one option would be to offer to convert the values to model units on import, then remove the units of the variable in the SBML
 
 - NOTE: in sbml `avogadro` defined as 6.02214179e23 - slightly different to current definition used above, but the numerical value is probably not actually used anywhere so shouldn't matter
-
-### DUNE units
-
-- no issues here: DUNE takes a set of PDEs to solve, where all numbers assumed to have correct and consistent units
-- just need to ensure all our units are consistent before we construct the PDE
 
 related issues:
 - [#61](/lkeegan/spatial-model-editor/issues/61)
