@@ -1,5 +1,16 @@
 ### Issues when converting an ODE model to a PDE
 
+### ODE
+- non-spatial SBML model contains reactions of the form
+- d AMOUNT / dt = stoich_coeff * R(CONCENTRATIONS)
+  - LHS is rate of change of total *amount* of a species in a compartment
+  - RHS function R takes *concentrations* of species in a compartment (and possibly of species in a neighbouring compartment)
+
+### PDE
+- in spatial SBML models we can set `isLocal=true` for the reaction
+  - for a reaction within a compartment, the LHS is then d CONCENTRATION / dt
+  - for a reaction between compartments, the LHS is then FLUX, i.e. AMOUNT / time / area, where area is the area of the membrane between the two compartments
+
 #### SBML
 - the inputs to a reaction in SBML are concentrations of species, i.e. local, or *intensive* variables
 - the outputs however are amounts of species: the total amount in the compartment, i.e. global or *extensive* variables
