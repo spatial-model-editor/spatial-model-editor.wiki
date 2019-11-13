@@ -15,10 +15,13 @@
 ### units user sees / interacts with
 - everything is in model units
 - the GUI sometimes allows user to input numbers in different units than the model units
+
    - e.g. image size they can choose the length unit
    - but it is then converted to model units
+
 - diffusion constants may also need converting
 - what to do with numbers with units that are not the model units set above?
+
   1. rescale number to have the right units (but then user loses original value - not very user friendly)
   2. maintain original number and unit in GUI (and store this info as an annotation in SBML), use rescaled value with model units internally and in SBML (more user friendly, but less robust, have to ensure annotations remain consistent etc)
 
