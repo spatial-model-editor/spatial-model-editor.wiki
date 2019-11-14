@@ -8,10 +8,10 @@ we start with a non-spatial SBML model, which contains reactions of the form
 
 #### PDE
 in a spatial SBML model we can set `isLocal=true` for a reaction
-  - for a reaction within a compartment
+  - for a reaction *within* a compartment
      - the LHS is then d`CONCENTRATION`/dt
      - the reaction occurs locally at every point within the compartment
-  - for a reaction between compartments
+  - for a reaction *between* compartments
      - the LHS is then `FLUX`, i.e. `AMOUNT` / unit time / unit area
      - where area refers to the area of the membrane between the two compartments
      - the reaction only takes place on the membrane, i.e. the boundary between the two compartments containing the species involved in the reaction
