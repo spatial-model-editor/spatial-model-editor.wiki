@@ -10,7 +10,7 @@
 
 - note both SBML and COPASI treat Area and Volume as independent units, rather than being derived from Length, e.g. `Litre` for volume but `Metre` for length seems common.
 - we also treat Volume as an independent unit from Length to maintain compatibility with existing models / common practice
-- but we set the area units to length units squared to try to ensure consistency with diffusion constant units
+- but we set the area units to length units squared to try to ensure consistency with diffusion constant units, and flux units for membrane reactions
 
 ### DUNE units
 
