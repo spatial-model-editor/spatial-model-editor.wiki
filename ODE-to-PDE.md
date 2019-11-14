@@ -19,9 +19,8 @@ in a spatial SBML model we can set `isLocal=true` for a reaction
 #### Automatic conversion
 
 - for a reaction within a compartment
-   - we divide the reaction rate by the *compartment volume* on import
-   - this is done analytically using existing `symbolic` class
-   - we then set `isLocal=true` (i.e. LHS of reaction is in terms of `CONCENTRATION`)
+   - we divide the reaction rate R by the *compartment volume* on import
+   - we then set `isLocal=true` (which implies the LHS of reaction is now in terms of `CONCENTRATION`)
    - for the spatially homogeneous case this PDE is then equivalent to the original ODE
    - see [#101](/lkeegan/spatial-model-editor/issues/101)
 
