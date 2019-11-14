@@ -24,11 +24,29 @@ in a spatial SBML model we can set `isLocal=true` for a reaction
    - for the spatially homogeneous case this PDE is then equivalent to the original ODE
    - see [#101](/lkeegan/spatial-model-editor/issues/101)
 
-- for a reaction between two compartments [todo]
-   - we can divide the reaction rate by the *membrane area* (membrane length * unit length in our case)
-   - area is not a known quantity on import of model, as it depends on the geometry
-   - could do this when user first assigns geometry, maybe optionally?
-   - then use this new reaction rate and set `isLocal=true`
+- for a reaction between two compartments [in progress]
+   - we divide the reaction rate R by the *membrane area* (membrane length * unit length in our case)
+   - as this is not a known quantity on import of model, we do it when the user assigns the geometry
+   - we then set `isLocal=true` (which implies the LHS of reaction is now a flux of `AMOUNT`/area/time)
    - for spatially homogeneous & infinite diffusion case this PDE is equivalent to the original ODE
    - see [#102](/lkeegan/spatial-model-editor/issues/102)
 
+#### Simulation
+
+- reaction within a compartment
+   - we have directly the PDE reaction term we need
+- reaction between compartments
+   - have a flux J of `AMOUNT`/area/time crossing the membrane
+   - want to convert to a reaction term on the membrane, i.e. d`CONCENTRATION`/dt
+   - for pixel based simulation
+      - area = (pixel_width * 1)
+      - `AMOUNT`/time = J * (pixel_width * 1)
+      - `CONCENTRATION`/time = J * (pixel_width * 1) / (pixel_volume)
+      - if volume unit is just length^3, then this becomes J/pixel_width or J/membrane_width
+      - but in our case not generally the case, so need to distinguish volume and length
+      - can do e.g. d`CONCENTRATION`/dt = J * (pixel_width * 1 * number_of_compartment_pixels) / (compartment_volume)
+      - or with units factor d`CONCENTRATION`/dt = (J/membrane_width) (`LENGTH UNIT`^3/`VOLUME UNIT`)
+   - for DUNE simulation
+      - have explicit membrane with known width
+      - but don't know size of element, so have to use units factor version above
+      - therefore should use it for pixel as well
