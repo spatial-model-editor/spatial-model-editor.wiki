@@ -45,16 +45,9 @@ in a spatial SBML model we can set `isLocal=true` for a reaction
    - we have directly the PDE reaction term we need
 - reaction between compartments
    - have a flux J of `AMOUNT`/area/time crossing the membrane
-   - want to convert to a reaction term on the membrane, i.e. d`CONCENTRATION`/dt
-   - for pixel based simulation
-      - area = (pixel_width * 1)
-      - `AMOUNT`/time = J * (pixel_width * 1)
-      - `CONCENTRATION`/time = J * (pixel_width * 1) / (pixel_volume)
-      - if volume unit is just length^3, then this becomes J/pixel_width or J/membrane_width
-      - but in our case not generally the case, so need to distinguish volume and length
-      - can do e.g. d`CONCENTRATION`/dt = J * (pixel_width * 1 * number_of_compartment_pixels) / (compartment_volume)
-      - or with units factor d`CONCENTRATION`/dt = (J/membrane_width) (`LENGTH UNIT`^3/`VOLUME UNIT`)
-   - for DUNE simulation
-      - have explicit membrane with known width
-      - but don't know size of element, so have to use units factor version above
-      - therefore should use it for pixel as well
+   - need a reaction term on the membrane, i.e. d`CONCENTRATION`/dt
+   - J / membrane_width gives `AMOUNT`/`length`^3/time
+   - then need to convert the `length`^3 to `volume`
+   - d`CONCENTRATION`/dt = J / (membrane_width * units_factor)
+   - where units_factor = `volume_unit`/`length_unit`^3
+
