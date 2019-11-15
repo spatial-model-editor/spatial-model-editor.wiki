@@ -1,5 +1,4 @@
-### ODE to PDE
-Converting an ODE (non-spatial SBML) model to a PDE (spatial SBML) model
+How we convert an ODE (non-spatial SBML) model to a PDE (spatial SBML) model
 
 #### ODE
 
