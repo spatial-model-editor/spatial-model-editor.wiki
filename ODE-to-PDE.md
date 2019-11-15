@@ -1,12 +1,15 @@
-### Converting an ODE (non-spatial SBML) model to a PDE (spatial SBML) model
+### ODE to PDE
+Converting an ODE (non-spatial SBML) model to a PDE (spatial SBML) model
 
 #### ODE
+
 we start with a non-spatial SBML model, which contains reactions of the form
 - d`AMOUNT`/dt = stoich_coeff * R(`CONCENTRATIONS`)
   - LHS is rate of change of total *amount* of a species in a compartment
   - RHS function R takes *concentrations* of species in a compartment (and possibly of species in a neighbouring compartment)
 
 #### PDE
+
 in a spatial SBML model we can set `isLocal=true` for a reaction
   - for a reaction *within* a compartment
      - the LHS is then d`CONCENTRATION`/dt
@@ -24,11 +27,17 @@ in a spatial SBML model we can set `isLocal=true` for a reaction
    - for the spatially homogeneous case this PDE is then equivalent to the original ODE
    - see [#101](/lkeegan/spatial-model-editor/issues/101)
 
-- for a reaction between two compartments [in progress]
+- for a reaction between two compartments
    - we divide the reaction rate R by the *membrane area* (membrane length * unit length in our case)
    - as this is not a known quantity on import of model, we do it when the user assigns the geometry
    - we then set `isLocal=true` (which implies the LHS of reaction is now a flux of `AMOUNT`/area/time)
    - for spatially homogeneous & infinite diffusion case this PDE is equivalent to the original ODE
+   - note: it might be preferable in the future to:
+      - not divide T by the membrane area
+      - this introduces an arbitrary constant into the expression: not very transparent
+      - also the rescaling is of limited use, since the dynamics will in any case be different
+      - instead we could inform user of the change in meaning of the equation on import
+      - and identify some simple cases (passive diffusion, etc) where the appropriate constant to rescale can be identified in the expression, and offer to rescale that with the membrane area
    - see [#102](/lkeegan/spatial-model-editor/issues/102)
 
 #### Simulation
