@@ -10,7 +10,7 @@ Some open issues / things to clarify in the specification to ensure we implement
     - we are assuming n1 index first, then n2, then n3, i.e.
     - index of point [i1][i2][i3] = i1 + n1 * i2 + n1 * n2 * i3
   - note also array bounds not clear in spec (3.50.1)
-    - we are assuming that i1 corresponds to physical point minX + (i1/n1)(maxX-minX), etc.
+    - we are assuming that `i1` corresponds to physical point `minX + (i1/n1)(maxX-minX)`, etc.
     - the spec has example of 10x5 array, with [0][0] point being (minX, minY), and [10][5] point being (maxX, maxY)
     - this is a little unclear, as [10][5] is out of the array bounds, but if it were within the array then we would match the specification for this example
   - see [#56](/lkeegan/spatial-model-editor/issues/56)
