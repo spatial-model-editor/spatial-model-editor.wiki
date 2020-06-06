@@ -13,3 +13,9 @@ Some notes from reading the SBML [spatial spec](https://sourceforge.net/p/sbml/c
 - (3.12) Species boundary conditions (both at compartment and model boundaries) are implicitly zero-flux boundary conditions if not specified
 
 - (3.18.2) In a 2d model: `DomainType` for a compartment should have 2 dimensions, while for a membrane between two compartments it should have 1 dimension.
+
+- (3.19) `Domain` can be a many-to-one mapping to a `DomainType`, but probably we will always use a 1-1 mapping from `Domain` to `DomainType`. For us it has two uses:
+  - we can specify an interior point to be used for meshing
+  - we can implicitly specify membrane geometry via the two touching compartments, which are stored as adjacent domains in sbml
+
+- (3.21) `AdjacentDomains` specify two adjacent `Domain`s. Can then convert to adjacent `DomainType`s and hence compartments
