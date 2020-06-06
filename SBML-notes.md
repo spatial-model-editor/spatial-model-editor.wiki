@@ -10,4 +10,5 @@ Some notes from reading the SBML [spatial spec](https://sourceforge.net/p/sbml/c
   - `spatialSymbolReference` allows core SBML to refer to a spatial object (e.g. to be able to use the x, y coordinates in initial assignments of species concentration)
   - the parameter can be set to one of `advectionCoefficient`, `boundaryCondition`, `diffusionCoefficient`
 
-- (3.12) Species boundary conditions (both at compartment and model boundaries) are zero-flux if not specified
+- (3.12) Species boundary conditions (both at compartment and model boundaries) are implicitly zero-flux boundary conditions if not specified
+
