@@ -2,6 +2,12 @@ Some notes from reading the SBML [spatial spec](https://sourceforge.net/p/sbml/c
 
 - (3.3.1) all spatial objects have an `SpId`, which is in a different namespace to the usual `SId` of SBML objects 
 
-- (3.6) `Compartment` has a `CompartmentMapping` which specifies:
+- (3.6) SBML `Compartment` has a `CompartmentMapping` which specifies:
   - `domainType` which defines the physical shape of the compartment
   - `unitSize` which is the fraction of the `domainType` to use (??), which I guess we'll just set to 1
+
+- (3.8) SBML `Parameter` can be extended in two ways:
+  - `spatialSymbolReference` allows core SBML to refer to a spatial object (e.g. to be able to use the x, y coordinates in initial assignments of species concentration)
+  - the parameter can be set to one of `advectionCoefficient`, `boundaryCondition`, `diffusionCoefficient`
+
+- (3.12) Species boundary conditions (both at compartment and model boundaries) are zero-flux if not specified
