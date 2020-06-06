@@ -12,3 +12,4 @@ Some notes from reading the SBML [spatial spec](https://sourceforge.net/p/sbml/c
 
 - (3.12) Species boundary conditions (both at compartment and model boundaries) are implicitly zero-flux boundary conditions if not specified
 
+- (3.18.2) In a 2d model: `DomainType` for a compartment should have 2 dimensions, while for a membrane between two compartments it should have 1 dimension.
