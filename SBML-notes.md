@@ -18,4 +18,4 @@ Some notes from reading the SBML [spatial spec](https://sourceforge.net/p/sbml/c
   - we can specify an interior point to be used for meshing
   - we can implicitly specify membrane geometry via the two touching compartments, which are stored as adjacent domains in sbml
 
-- (3.21) `AdjacentDomains` specify two adjacent `Domain`s. Can then convert to adjacent `DomainType`s and hence compartments
+- (3.21) `AdjacentDomains` specify two adjacent `Domain`s. Can then convert these to two adjacent `DomainType`s, and then to two adjacent `Compartment`s
