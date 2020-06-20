@@ -1,15 +1,25 @@
-Need to ensure that all math expressions are correctly and consistently parsed. There are multiple different symbolic parsers/evaluators currently being used:
-
+We use three libraries to parse & evaluate math expressions:
 - libSBML: used to import/export math to SBML format
    - <http://sbml.org/Software/libSBML/5.18.0/docs/formatted/cpp-api/libsbml-math.html>
-- muParser: used by DUNE
+- muParser: used for DUNE simulations
    - <https://beltoforion.de/article.php?a=muparser&p=features&s=idDef1#idDef1>
-- SymEngine: used by the GUI
-   - supports all sorts of math
+- SymEngine: used by the GUI & for Pixel simulations
+   - <https://github.com/symengine/symengine>
 
-For simple expressions they all work and give the same results, but they all have more complicated features which do not have the same syntax or behaviour, and also have different built-in constants.
+For simple expressions they all work and give the same results, but they also have more complicated features which do not have the same syntax or behaviour between different libraries, and also have different built-in constants.
 
-We should probably define a subset of math expressions that we support, as well as any built-in constants or functions, and have tests to ensure that these are correctly parsed by all three libraries, and that any other expression results in a warning/error message in the GUI for the user.
+There are two kinds of math expressions we have to deal with:
+- reaction terms
+  - must be fast to evaluate & symbolically differentiable
+  - for Pixel: need to be parsed & compiled by SymEngine+LLVM
+  - for DUNE: need to be symbolically differentiated (using SymEngine) and written in a form that muParser can parse
+  - for import/export to/from SBML: need to be parsed by libSBML
+- all other expressions (initial concentrations, analytic geometry, etc)
+  - only need to be parsed & evaluated by libSBML
 
+TODO
+
+- We should define a subset of math expressions that we support for reaction terms (which all three libraries support)
+- For other expressions we should use libSBML to both store and evaluate them.
 - libSBML also has support for units in math, should investigate this
 - longer term it might be desirable to replace muParser with SymEngine+LLVM in DUNE
