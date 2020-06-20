@@ -20,6 +20,6 @@ There are two kinds of math expressions we have to deal with:
 TODO
 
 - We should define a subset of math expressions that we support for reaction terms (which all three libraries support)
-- For other expressions we should use libSBML to both store and evaluate them.
-- libSBML also has support for units in math, should investigate this
-- longer term it might be desirable to replace muParser with SymEngine+LLVM in DUNE
+- For other expressions we should use libSBML to both parse and evaluate them (and not SymEngine as we do currently)
+- libSBML also has support for checking units in math, should investigate this
+- longer term it might also be desirable to replace muParser with SymEngine+LLVM in DUNE
