@@ -13,13 +13,15 @@ There are two kinds of math expressions we have to deal with:
   - must be fast to evaluate & symbolically differentiable
   - for Pixel: need to be parsed & compiled by SymEngine+LLVM
   - for DUNE: need to be symbolically differentiated (using SymEngine) and written in a form that muParser can parse
-  - for import/export to/from SBML: need to be parsed by libSBML
+  - for SBML import/export: need to be parsed by libSBML
 - all other expressions (initial concentrations, analytic geometry, etc)
+  - do not need high performance evaluation or symbolic differentation
+  - should support as much of the SBML standard as possible
   - only need to be parsed & evaluated by libSBML
 
 TODO
 
 - We should define a subset of math expressions that we support for reaction terms (which all three libraries support)
-- For other expressions we should use libSBML to both parse and evaluate them (and not SymEngine as we do currently)
+- For other expressions we should use libSBML to both parse and evaluate them (and not SymEngine as we do currently), 
 - libSBML also has support for checking units in math, should investigate this
 - longer term it might also be desirable to replace muParser with SymEngine+LLVM in DUNE
