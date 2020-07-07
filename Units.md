@@ -23,7 +23,10 @@
 - the GUI sometimes allows user to input numbers in different units than the model units
    - e.g. image size they can choose the length unit
    - but it is then converted to model units
-- diffusion constants are in units of length^2/time
+- species concentration units: amount / volume
+- diffusion constants units: length^2/time
+- compartment reaction rates: concentration / time = amount / volume / time
+- membrane reaction rates: amount / area / time
 
 ### open issues
 
