@@ -72,6 +72,22 @@
 
 - in SBML `avogadro` defined as 6.02214179e23 - slightly different to current definition above, but the numerical value is probably not actually used anywhere so it shouldn't matter
 
+## Reaction units
+
+Assuming we only define Length, Amount and Time units, then everything is unambiguous:
+- for 3d model, concentration is A/L^3 == C
+- for 3d compartment reaction: units are concentration/time = A/L^3/T = C/T
+- for 2d membrane reaction: units are amount/area/time = A/L^2/T = LC/T
+
+However, if we allow volume V to differ from L^3, we have an ambiguity that we need to resolve in our definitions above, namely what are the units of these three quantities?
+- concentration is probably A/V == C
+- compartment reactions probably A/V/T == C/T
+- but membrane reactions: intuitive is A/L^2/T, but this is no longer equivalent to LC/T
+
+So, at least two things that need to be done:
+1. we need to decide what our units are for these quantities
+2. we need to work out what the SBML spatial units are (or if they implicitly assume V=L^3)
+
 related issues:
 - [#61](/lkeegan/spatial-model-editor/issues/61)
 - [#103](/lkeegan/spatial-model-editor/issues/103)
