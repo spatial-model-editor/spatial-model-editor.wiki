@@ -1,5 +1,5 @@
 We use three libraries to parse & evaluate math expressions:
-- libSBML: import/export math to SBML format, evaluate math
+- libSBML: import/export math to SBML format, evaluate non-reaction math in GUI
    - <http://sbml.org/Software/libSBML/5.18.0/docs/formatted/cpp-api/libsbml-math.html>
 - muParser: parse & evaluate math, used for DUNE simulations
    - <https://beltoforion.de/article.php?a=muparser&p=features&s=idDef1#idDef1>
@@ -16,12 +16,10 @@ There are two kinds of math expressions we have to deal with:
   - for SBML import/export: need to be parsed by libSBML
 - all other expressions (initial concentrations, analytic geometry, etc)
   - do not need high performance evaluation or symbolic manipulations
-  - should support as much of the SBML standard as possible
-  - only need to be parsed & evaluated by libSBML
+  - are only parsed & evaluated by libSBML
 
 TODO
 
 - We should define a subset of common math that we support for reaction terms (which all three libraries support)
-- For all other expressions we should use libSBML to both parse and evaluate them (and not SymEngine as we do currently), 
 - libSBML also has support for checking units in math, should investigate this
 - longer term it might also be desirable to replace muParser with SymEngine+LLVM in DUNE
