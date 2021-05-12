@@ -7,6 +7,9 @@ we start with a non-spatial SBML model, which contains reactions of the form
   - LHS is rate of change of total *amount* of a species in a compartment
   - RHS function R takes *concentrations* of species in a compartment (and possibly of species in a neighbouring compartment)
 
+Note that the compartment where a reaction should take place is generally not specified - sometimes it is implied by the species involved, e.g. if species from two neighbouring compartments are involved the reaction must be a membrane reaction.
+But a reaction that only involves species from a single compartment could be a compartment or membrane reaction.
+
 #### PDE
 
 in a spatial SBML model we can set `isLocal=true` for a reaction
