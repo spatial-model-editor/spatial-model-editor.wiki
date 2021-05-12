@@ -7,7 +7,9 @@ we start with a non-spatial SBML model, which contains reactions of the form
   - LHS is rate of change of total *amount* of a species in a compartment
   - RHS function R takes *concentrations* of species in a compartment (and possibly of species in a neighbouring compartment)
 
-Note that the compartment where a reaction should take place is generally not specified - sometimes it is implied by the species involved, e.g. if species from two neighbouring compartments are involved the reaction must be a membrane reaction.
+Note that the compartment where a reaction should take place is generally not specified - since this makes no difference to the interpretation of an ODE model. However for a PDE model it does make a difference: either a reaction can take place everywhere within a compartment, or it can take place on the membrane between two compartments.
+
+Sometimes looking at the species involved it is clear which of these is correct, e.g. if species from two neighbouring compartments are involved the reaction must be a membrane reaction.
 But a reaction that only involves species from a single compartment could be a compartment or membrane reaction.
 
 #### PDE
