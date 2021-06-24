@@ -4,10 +4,33 @@ We have a few different scenarios:
 - 3d model
 - 3d model with `VOLUME` != `LENGTH^3`
 
+The first two are unambiguous to read/write as sbml:
+
 ## 2d model
 
 - units of `AMOUNT`, `LENGTH`, `TIME`
-- compartments 2d, with units `LENGTH^2`
-- membranes 1d, with units `LENGTH`
-- concentration units `AMOUNT`/`LENGTH^2`
-- compartment reaction units: `AMOUNT`/`TIME`/`LENGTH^2`
+- compartments are 2d, with units `LENGTH^2`
+- membranes are 1d, with units `LENGTH`
+- concentration units `AMOUNT` / `LENGTH^2`
+- compartment reaction units: `AMOUNT` / `TIME` / `LENGTH^2`
+- membrane reaction units: `AMOUNT` / `TIME` / `LENGTH`
+
+## 3d model
+
+- units of `AMOUNT`, `LENGTH`, `TIME`
+- compartments are 3d, with units `LENGTH^3`
+- membranes are 2d, with units `LENGTH^2`
+- concentration units `AMOUNT` / `LENGTH^3`
+- compartment reaction units: `AMOUNT` / `TIME` / `LENGTH^3`
+- membrane reaction units: `AMOUNT` / `TIME` / `LENGTH^2`
+
+The third one is a bit less clear, but let's assume it means this:
+
+## 3d model with inconsistent volume units
+
+- units of `AMOUNT`, `LENGTH`, `TIME`, `VOLUME`
+- compartments are 3d, with units `VOLUME`: note not equal to `LENGTH^3`
+- membranes are 2d, with units `LENGTH^2`
+- concentration units `AMOUNT` / `VOLUME`
+- compartment reaction units: `AMOUNT` / `TIME` / `VOLUME`
+- membrane reaction units: `AMOUNT` / `TIME` / `LENGTH^2`
