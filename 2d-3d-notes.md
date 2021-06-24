@@ -29,7 +29,7 @@ The third one is a bit less clear, but let's assume it means this:
 ## 3d model with inconsistent volume units
 
 - units of `AMOUNT`, `LENGTH`, `TIME`, `VOLUME`
-- compartments are 3d, with units `VOLUME`: note not equal to `LENGTH^3`
+- compartments are 3d, with units `VOLUME`: note *not* equal to `LENGTH^3`
 - membranes are 2d, with units `LENGTH^2`
 - concentration units `AMOUNT` / `VOLUME`
 - compartment reaction units: `AMOUNT` / `TIME` / `VOLUME`
