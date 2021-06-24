@@ -4,7 +4,9 @@ We have a few different scenarios:
 - 3d model
 - 3d model with `VOLUME` != `LENGTH^3`
 
-The first two are unambiguous to read/write as sbml:
+The first two are straightforward to simulate.
+
+They should also be straightforward to read/write as sbml, but currently we only do an inconsistent version of the last option when reading/writing to sbml.
 
 ## 2d model
 
@@ -34,3 +36,13 @@ The third one is a bit less clear, but let's assume it means this:
 - concentration units `AMOUNT` / `VOLUME`
 - compartment reaction units: `AMOUNT` / `TIME` / `VOLUME`
 - membrane reaction units: `AMOUNT` / `TIME` / `LENGTH^2`
+
+### simulation
+
+We deal with this in two equivalent but different ways:
+- DUNE: convert everything to AMOUNT / LENGTH^3
+- Pixel: convert everythin to AMOUNT / VOLUME^3 (can only do this because we know the size of a pixel in the implementation) 
+
+### sbml
+
+We are totally inconsistent about this.
