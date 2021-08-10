@@ -4,7 +4,7 @@
   - `-DCMAKE_EXPORT_COMPILE_COMMANDS=ON`
 - to see available checks
   - `clang-tidy --list-checks --checks=*`
-- to apply in-place fix to all files for the `modernize-use-nodiscard` check
+- to add [[nodiscard]] annotation to all const class member functions
   - `run-clang-tidy -header-filter='.*' -checks='-*,modernize-use-nodiscard' -fix`
 - note this produced duplicate `[[nodiscard]]` entries in Qt gui headers (automoc confusion?), so removed these changes
   - `git checkout -- src/gui/*/*.hpp`
