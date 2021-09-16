@@ -1,1 +1,1 @@
-A place for miscellaneous information that is not an issue or part of the documentation
+A place for miscellaneous developer information that is not an issue or part of the documentation
