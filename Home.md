@@ -1,1 +1,1 @@
-A place for notes that are not issues or documentation
+A place for miscellaneous information that is not an issue or part of the documentation
